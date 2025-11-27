@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishnakant Agrawal - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .photo-section {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .photo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #667eea;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top ;
+        }
+
+        .header-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header .title {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item::before {
+            content: '●';
+            font-size: 8px;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            transition: border-color 0.3s;
+        }
+
+        .contact-item a:hover {
+            border-color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #764ba2;
+        }
+
+        .about {
+            line-height: 1.8;
+            color: #555;
+            font-size: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .skill-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 25px;
+            border-left: 2px solid #e0e0e0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .timeline-item h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .meta {
+            color: #764ba2;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .location {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item .gpa {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .project-card .tech-stack {
+            color: #764ba2;
+            font-size: 13px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .project-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-card li {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 5px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .project-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+
+        .project-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .interests {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .interest-tag {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: 2px solid #667eea;
+        }
+
+        .photo-note {
+            text-align: center;
+            margin-top: 10px;
+            padding: 15px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .photo-note strong {
+            color: #667eea;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .photo-note {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="photo-section">
+                <div class="photo-container" style="position: relative;">
+                    <div class="photo-placeholder"></div>
+                    <img src="C:\Users\offic\Downloads\WhatsApp Image 2025-11-27 at 22.17.55_5a8b768b.jpg" style="position: absolute;" alt="Krishnakant Agrawal">
+                   
+                </div>
+            </div>
+            <div class="header-content">
+                <h1>Krishnakant Agrawal</h1>
+                <div class="title">MCA Student | Full Stack Developer</div>
+                <div class="contact-info">
+                    <div class="contact-item">📍 Indore, IN 452001</div>
+                    <div class="contact-item">📱 9669070394</div>
+                    <div class="contact-item">✉️ krishna958933@email.com</div>
+                    <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/krishnakant-agrawal-811a4b289" target="_blank">LinkedIn Profile</a></div>
+                    <div class="contact-item">💻 <a href="https://github.com/krishna23810" target="_blank">github.com/krishna23810</a></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            
+
+            <div class="section">
+                <h2 class="section-title">About Me</h2>
+                <div class="about">
+                    Motivated MCA student with a solid foundation in programming languages including C, C++, Python, and Java. Proficient in web development technologies such as HTML, CSS, JavaScript, ReactJS, and ExpressJS, with experience in databases like MongoDB and SQL, as well as tools like Postman. Strong understanding of Data Structures and Algorithms, ready to leverage these skills in software development to contribute to innovative projects. Currently exploring mobile development through Flutter to expand technical expertise and enhance project contributions.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>💻 Programming Languages</h3>
+                        <p>C, C++, Python, Java</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🌐 Web Development</h3>
+                        <p>HTML, CSS, JavaScript, Tailwind CSS, ReactJS, ExpressJS, NodeJS</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>📱 App Development</h3>
+                        <p>Flutter (Basic)</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🗄️ Databases & Tools</h3>
+                        <p>MongoDB, SQL, Postman</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>🧮 Core Concepts</h3>
+                        <p>Data Structures & Algorithms</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="timeline-item">
+                    <h3>M.C.A. - Computer Applications</h3>
+                    <div class="meta">Expected 2026</div>
+                    <div class="location">Medicaps University, Indore</div>
+                    <div class="gpa">GPA: 8.27/10</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>B.Com - Full Time</h3>
+                    <div class="meta">2021</div>
+                    <div class="location">Govt. College Multai</div>
+                    <div class="gpa">GPA: 6.58/10</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>Class 12th</h3>
+                    <div class="meta">2019</div>
+                    <div class="location">Gujrati School Raipur</div>
+                    <div class="gpa">66.40%</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>Class 10th</h3>
+                    <div class="meta">2019</div>
+                    <div class="location">New Convent School</div>
+                    <div class="gpa">57.20%</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Projects</h2>
+                <div class="project-card">
+                    <h3>Edutech Platform</h3>
+                    <div class="tech-stack">ReactJS | Node.js | Express.js | MongoDB | Tailwind CSS</div>
+                    <ul>
+                        <li>Built and deployed an Edutech platform enabling online course enrollment and content management</li>
+                        <li>Implemented secure user roles for students and admins</li>
+                        <li><a href="https://kktechsolution.vercel.app/" target="_blank">View Live Project →</a></li>
+                    </ul>
+                </div>
+                <div class="project-card">
+                    <h3>Timetable Maker</h3>
+                    <div class="tech-stack">ReactJS | Node.js | MongoDB</div>
+                    <ul>
+                        <li>Created a dynamic timetable generator for schools and colleges</li>
+                        <li>Developed conflict detection to prevent scheduling overlaps</li>
+                    </ul>
+                </div>
+                <div class="project-card">
+                    <h3>Blogging Platform</h3>
+                    <div class="tech-stack">ReactJS | Node.js | Express.js | MongoDB</div>
+                    <ul>
+                        <li>Developed a blogging platform with features for post creation and updating</li>
+                        <li>Implemented like and dislike functionality for user engagement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Certifications</h2>
+                <div class="badge-container">
+                    <div class="badge">IBM SkillsBuild</div>
+                    <div class="badge">Data Structures & Algorithms</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Experience & Activities</h2>
+                <div class="timeline-item">
+                    <h3>IBM Cloud Innovators Techxhibit</h3>
+                    <div class="meta">2025</div>
+                    <div class="location">Medicaps University, Indore, India</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>VERTEX 25</h3>
+                    <div class="location">Guna</div>
+                </div>
+                <div class="timeline-item">
+                    <h3>Student Community Day</h3>
+                    <div class="location">Medi-Caps University, Indore, India</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Interests</h2>
+                <div class="interests">
+                    <div class="interest-tag">🏏 Cricket</div>
+                    <div class="interest-tag">🏊 Swimming</div>
+                    <div class="interest-tag">✈️ Traveling</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
